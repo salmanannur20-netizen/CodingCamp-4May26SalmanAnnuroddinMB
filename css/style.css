@@ -1,0 +1,459 @@
+/* ============================================================
+   To-Do Life Dashboard — style.css
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   2.1 CSS Custom Properties — Light & Dark Themes
+   Requirements: 11.1, 11.2, 13.5
+   ------------------------------------------------------------ */
+
+:root {
+  --bg-gradient:    linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  --card-bg:        #ffffff25;
+  --text-primary:   #242424;
+  --text-secondary: #283b30f1;
+  --accent:         #102c1ce9;
+  --border:         #4d7a619f;
+  --input-bg:       #f3f0f030;
+}
+
+[data-theme="dark"] {
+  --bg-gradient:    linear-gradient(135deg, #3b0764 0%, #272828 100%);
+  --card-bg:        #0d0d0d93;
+  --text-primary:   #e2e8f0;
+  --text-secondary: #7e7f80;
+  --accent:         #8582829c;
+  --border:         #3f3f3f;
+  --input-bg:       #202022d6;
+}
+
+/* ------------------------------------------------------------
+   2.2 Base Layout and Header
+   Requirements: 13.5, 13.6
+   ------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background-image: url(imagecopy.png); /* light theme background — ganti sesuai gambar light */
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+/* Overlay untuk meredam kecerahan background light */
+body:not([data-theme="dark"])::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); /* naikkan angka (0.0–1.0) untuk lebih gelap */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pastikan semua konten tetap di atas overlay */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark theme background — ganti url() dengan gambar dark yang diinginkan */
+body[data-theme="dark"] {
+  background-image: url(image.png);
+}
+
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.75rem 1.5rem;
+}
+
+#theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
+}
+
+/* ------------------------------------------------------------
+   2.3 Dashboard Grid and Cards
+   Requirements: 13.1, 13.2, 13.3, 13.4
+   ------------------------------------------------------------ */
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Greeting section — full width, centered */
+#greeting-section {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding: 2rem 1rem;
+}
+
+#clock-display {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+#date-display {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.25rem;
+}
+
+#greeting-text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0.5rem 0 1rem;
+}
+
+#name-form {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Two-column grid for timer + tasks */
+.two-column {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Links card — full width below two-column */
+#links-card {
+  width: 100%;
+}
+
+/* Card base style */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Responsive: single column on narrow viewports */
+@media (max-width: 768px) {
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------
+   2.4 Form Inputs, Buttons, and Validation
+   Requirements: 6.3, 7.4, 10.3, 12.3
+   ------------------------------------------------------------ */
+
+input[type="text"],
+input[type="number"],
+input[type="url"] {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus {
+  border-color: var(--accent);
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder,
+input[type="url"]::placeholder {
+  color: var(--text-secondary);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--text-secondary);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: color 0.15s ease, background 0.15s ease;
+  line-height: 1;
+}
+
+.btn-icon:hover {
+  color: var(--text-primary);
+  background: var(--border);
+}
+
+.error-msg {
+  color: #dc2626;
+  font-size: 0.8rem;
+  display: none;
+  margin-top: 0.25rem;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* Storage warning — fixed top banner */
+#storage-warning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #f59e0b;
+  color: #1a1a2e;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 1000;
+}
+
+/* ------------------------------------------------------------
+   2.5 Focus Timer Display and Controls
+   Requirements: 4.1, 4.6
+   ------------------------------------------------------------ */
+
+#timer-display {
+  font-size: 4rem;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--bg-gradient);
+  text-align: center;
+  margin: 1rem 0;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+#timer-start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#timer-duration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#timer-duration-form label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------
+   2.6 Task Manager List Items
+   Requirements: 7.2, 8.2, 8.3
+   ------------------------------------------------------------ */
+
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+#task-form > div,
+#task-form > .row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#task-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* Completed task styling */
+#task-list li.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Edit mode — hide normal view, show edit form */
+.edit-form {
+  display: none;
+  flex: 1;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+#task-list li.editing .edit-form {
+  display: flex;
+}
+
+#task-list li.editing .task-text,
+#task-list li.editing .edit-btn,
+#task-list li.editing .delete-btn {
+  display: none;
+}
+
+.edit-form input[type="text"] {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------
+   2.7 Quick Links List
+   Requirements: 10.2, 10.4
+   ------------------------------------------------------------ */
+
+#link-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+#links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.link-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-btn {
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-btn:hover {
+  background: #545966;
+}
+
+.link-remove-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e53e3e;
+  color: #ffffff;
+  border: none;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.link-remove-btn:hover {
+  background: #c53030;
+}

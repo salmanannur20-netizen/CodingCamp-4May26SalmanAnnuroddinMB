@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Storage warning banner (hidden by default) -->
+  <div id="storage-warning" style="display:none">
+    ⚠️ Local storage is unavailable. Your data will not be saved between sessions.
+  </div>
+
+  <!-- Header with theme toggle -->
+  <header>
+    <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <!-- Main dashboard wrapper -->
+  <div class="dashboard">
+
+    <!-- Greeting Section -->
+    <section id="greeting-section">
+      <div id="clock-display">00:00</div>
+      <div id="date-display"></div>
+      <div id="greeting-text">Good Morning, Friend!</div>
+      <form id="name-form" autocomplete="off">
+        <input
+          type="text"
+          id="name-input"
+          maxlength="50"
+          placeholder="Enter your name…"
+          aria-label="Your name"
+        />
+        <button type="submit" id="name-submit-btn" class="btn-primary">Save Name</button>
+      </form>
+    </section>
+
+    <!-- Two-column section: Timer + Tasks -->
+    <div class="two-column">
+
+      <!-- Focus Timer Card -->
+      <div id="timer-card" class="card">
+        <h2>Focus Timer</h2>
+        <div id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start-btn" class="btn-primary">Start</button>
+          <button id="timer-stop-btn" class="btn-primary">Stop</button>
+          <button id="timer-reset-btn" class="btn-primary">Reset</button>
+        </div>
+        <form id="timer-duration-form" autocomplete="off">
+          <label for="timer-duration-input">Duration (minutes)</label>
+          <input
+            type="number"
+            id="timer-duration-input"
+            min="1"
+            max="120"
+            placeholder="1–120"
+            aria-label="Timer duration in minutes"
+          />
+          <button type="submit" id="timer-duration-save" class="btn-primary">Save</button>
+          <span id="timer-duration-error" class="error-msg" role="alert"></span>
+        </form>
+      </div>
+
+      <!-- Task Manager Card -->
+      <div id="task-card" class="card">
+        <h2>Tasks</h2>
+        <form id="task-form" autocomplete="off">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="Add a new task…"
+            aria-label="New task"
+          />
+          <button type="submit" id="task-add-btn" class="btn-primary">Add</button>
+          <span id="task-input-error" class="error-msg" role="alert"></span>
+        </form>
+        <ul id="task-list"></ul>
+      </div>
+
+    </div><!-- /.two-column -->
+
+    <!-- Quick Links Card -->
+    <div id="links-card" class="card">
+      <h2>Quick Links</h2>
+      <form id="link-form" autocomplete="off">
+        <input
+          type="text"
+          id="link-name-input"
+          placeholder="Link name"
+          aria-label="Link display name"
+        />
+        <input
+          type="url"
+          id="link-url-input"
+          placeholder="https://example.com"
+          aria-label="Link URL"
+        />
+        <button type="submit" id="link-add-btn" class="btn-primary">Add Link</button>
+        <span id="link-form-error" class="error-msg" role="alert"></span>
+      </form>
+      <div id="links-list"></div>
+    </div>
+
+  </div><!-- /.dashboard -->
+
+  <script src="js/app.js"></script>
+</body>
+</html>
